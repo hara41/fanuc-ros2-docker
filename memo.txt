@@ -1,0 +1,2 @@
+Dockerについて基本的な話を教えてください。
+Windows上でのDockerとWSL上でのDockerがあり、仕事で使うにはWSLでDockerを使うように勧める情報がネットには多いようです。

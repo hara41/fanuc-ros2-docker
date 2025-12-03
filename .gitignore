@@ -1,0 +1,16 @@
+# ワークスペース（ビルド成果物）
+ws_fanuc/
+
+# Bashヒストリー
+bash_history
+
+# Docker関連の一時ファイル
+*.log
+
+# IDE設定
+.vscode/
+.idea/
+
+# OS関連
+.DS_Store
+Thumbs.db

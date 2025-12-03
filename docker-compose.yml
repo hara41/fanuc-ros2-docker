@@ -1,0 +1,24 @@
+services:
+  fanuc_ros2:
+    build: .
+    container_name: fanuc_ros2_humble
+    privileged: true
+    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY}
+      - WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-}
+      - XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/tmp}
+      - PULSE_SERVER=${PULSE_SERVER:-}
+    volumes:
+      # WSLgのソケット
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /mnt/wslg:/mnt/wslg:rw
+      # ワークスペースの永続化
+      - ./ws_fanuc:/root/ws_fanuc
+      # セットアップスクリプト
+      - ./setup_fanuc.sh:/root/setup_fanuc.sh:ro
+      # Bashヒストリーの永続化
+      - ./bash_history:/root/.bash_history
+    stdin_open: true
+    tty: true
+    command: bash
